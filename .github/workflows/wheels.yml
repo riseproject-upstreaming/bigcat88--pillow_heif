@@ -109,7 +109,7 @@ jobs:
           CIBW_BEFORE_ALL_LINUX: |
             set -e
             ${{ env.INSTALL_OS_PACKAGES }}
-            python3 -m pip install cmake==3.31.6
+            python3 -m pip install cmake==4.5.1
             python3 {package}/libheif/build_libs.py
             chmod -R a+rX "$BUILD_DIR" || true
           CIBW_ENVIRONMENT_LINUX: >-
