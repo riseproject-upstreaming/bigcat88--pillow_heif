@@ -233,12 +233,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: windows-2022
-            arch: AMD64
-            arch_name: x86_64
-            msystem: MINGW64
-            msys_prefix: mingw64
-            msys_packages: "patch mingw-w64-x86_64-binutils"
           - os: windows-11-arm
             arch: ARM64
             arch_name: arm64
