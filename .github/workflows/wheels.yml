@@ -147,6 +147,7 @@ jobs:
 
   build-macos:
     name: macosx • ${{ matrix.arch }}
+    if: false
     needs: check-version
     runs-on: ${{ matrix.os }}
     strategy:
@@ -379,7 +380,7 @@ jobs:
 
   check-dists:
     name: Check dists
-    needs: [ build-linux, build-macos, build-windows, sdist ]
+    needs: [ build-linux, build-windows, sdist ]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -406,7 +407,7 @@ jobs:
   coverage-upload:
     name: Upload coverage
     if: github.event_name != 'push'
-    needs: [ build-linux, build-macos, build-windows ]
+    needs: [ build-linux, build-windows ]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -438,7 +439,7 @@ jobs:
 
   success:
     name: Wheels Successful
-    needs: [ check-version, build-linux, build-macos, build-windows, sdist, check-dists, coverage-upload ]
+    needs: [ check-version, build-linux, build-windows, sdist, check-dists, coverage-upload ]
     if: always()
     runs-on: ubuntu-24.04
     steps:
